@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEET UG CBT Practice - NTA Simulator</title>
+    <style>
+        /* CSS Reset and Variables */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        :root {
+            --nta-blue: #1b6da1;
+            --nta-light-blue: #e8f4fc;
+            --ans-green: #27ae60;
+            --not-ans-red: #c0392b;
+            --review-purple: #8e44ad;
+            --not-visited: #ecf0f1;
+        }
+
+        body { background-color: #f4f4f4; height: 100vh; display: flex; flex-direction: column; }
+        
+        /* Headers */
+        .header { background-color: var(--nta-blue); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 18px; }
+        
+        /* Containers */
+        .screen { display: none; height: calc(100vh - 45px); width: 100%; }
+        .active-screen { display: flex; }
+
+        /* Login Screen */
+        #login-screen { justify-content: center; align-items: center; background-color: #f0f4f8; padding: 15px; }
+        .login-box { background: white; border: 1px solid #ccc; padding: 25px; border-radius: 8px; width: 100%; max-width: 400px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .login-box h2 { text-align: center; margin-bottom: 15px; color: var(--nta-blue); }
+        .login-box input { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        .login-box button { width: 100%; padding: 12px; background-color: var(--nta-blue); color: white; border: none; font-size: 16px; cursor: pointer; border-radius: 4px; font-weight: bold; margin-top: 10px; }
+        .login-box button:hover { background-color: #124b70; }
+        .btn-bypass { background-color: #7f8c8d !important; margin-top: 8px !important; }
+
+        /* Test Layout */
+        #test-screen { flex-direction: row; }
+        .left-panel { width: 75%; display: flex; flex-direction: column; border-right: 2px solid #ccc; background: white; }
+        .right-panel { width: 25%; background: var(--nta-light-blue); display: flex; flex-direction: column; overflow-y: auto; }
+
+        /* Subject Tabs */
+        .tabs { display: flex; background: #ddd; overflow-x: auto; }
+        .tab { padding: 12px 20px; cursor: pointer; border: 1px solid #ccc; background: #eee; font-weight: bold; white-space: nowrap; }
+        .tab.active { background: white; border-bottom: none; color: var(--nta-blue); border-top: 3px solid var(--nta-blue); }
+
+        /* Question Area */
+        .question-area { flex-grow: 1; padding: 20px; overflow-y: auto; }
+        .question-text { font-size: 16px; margin-bottom: 20px; font-weight: bold; color: #333; line-height: 1.5; }
+        .options { list-style: none; }
+        .options li { margin-bottom: 12px; font-size: 15px; padding: 10px; border: 1px solid #eee; border-radius: 4px; background: #fdfdfd; }
+        .options input { margin-right: 12px; transform: scale(1.3); cursor: pointer; }
+
+        /* Action Buttons */
+        .action-buttons { display: flex; justify-content: space-between; padding: 12px; background: #eee; border-top: 1px solid #ccc; flex-wrap: wrap; gap: 5px; }
+        .btn { padding: 8px 15px; border: 1px solid #ccc; cursor: pointer; font-weight: bold; border-radius: 4px; font-size: 13px; }
+        .btn-save { background: var(--ans-green); color: white; border: none; }
+        .btn-clear { background: white; color: black; }
+        .btn-review { background: #f39c12; color: white; border: none; }
+        .btn-submit { background: var(--not-ans-red); color: white; border: none; }
+
+        /* Right Panel (Palette) */
+        .timer-box { padding: 12px; background: white; border-bottom: 1px solid #ccc; text-align: center; font-size: 16px; font-weight: bold; color: var(--not-ans-red); }
+        .palette-legends { display: flex; flex-wrap: wrap; padding: 8px; font-size: 10px; border-bottom: 1px solid #ccc; background: white; }
+        .legend { width: 50%; margin-bottom: 4px; display: flex; align-items: center; }
+        .badge { width: 18px; height: 18px; margin-right: 5px; border-radius: 3px; border: 1px solid #aaa; text-align: center; font-size: 9px; line-height: 18px; }
+        
+        .grid-container { padding: 12px; overflow-y: auto; flex-grow: 1; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-content: start; background: white; }
+        .q-btn { width: 100%; aspect-ratio: 1; border: 1px solid #aaa; border-radius: 20px; border-bottom-right-radius: 0; font-weight: bold; cursor: pointer; background: var(--not-visited); font-size: 12px; }
+        
+        /* Status Colors */
+        .ans { background: var(--ans-green); color: white; border-bottom-right-radius: 20px; border: none; }
+        .not-ans { background: var(--not-ans-red); color: white; border-bottom-right-radius: 20px; border: none; }
+        .review { background: var(--review-purple); color: white; border-radius: 50%; border: none; }
+        .ans-review { background: var(--review-purple); color: white; border-radius: 50%; border: none; position: relative; }
+        .ans-review::after { content: ''; position: absolute; bottom: 2px; right: 2px; width: 6px; height: 6px; background: var(--ans-green); border-radius: 50%; }
+
+        /* Result Screen */
+        #result-screen { flex-direction: column; padding: 20px; background: #f0f4f8; overflow-y: auto; }
+        .result-card { background: white; padding: 25px; border-radius: 12px; max-width: 850px; margin: 0 auto; box-shadow: 0 6px 20px rgba(0,0,0,0.1); width: 100%; }
+        .result-card h2 { color: var(--nta-blue); border-bottom: 3px solid var(--nta-blue); padding-bottom: 12px; margin-bottom: 25px; text-align: center; }
+        .score-row { display: flex; justify-content: space-between; font-size: 16px; margin-bottom: 12px; padding: 8px 0; border-bottom: 1px dashed #eee; }
+        .score-bold { font-size: 22px; font-weight: bold; color: var(--ans-green); }
+        .motivation { margin-top: 25px; padding: 20px; background: #fff3cd; color: #856404; border-left: 6px solid #ffc107; border-radius: 4px; font-size: 15px; line-height: 1.6; }
+        .weak-topics { margin-top: 25px; }
+        .weak-topics ul { margin-left: 25px; color: var(--not-ans-red); font-weight: bold; line-height: 1.8; }
+
+        /* RESPONSIVE DESIGN FOR PORTRAIT MOBILE PHONES */
+        @media (max-width: 768px) {
+            #test-screen { flex-direction: column; }
+            .left-panel { width: 100%; height: 60vh; border-right: none; border-bottom: 2px solid #ccc; }
+            .right-panel { width: 100%; height: 40vh; }
+            .grid-container { grid-template-columns: repeat(8, 1fr); }
+            .action-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>NTA NEET Simulator</h1>
+        <div id="candidate-name" style="display:none; font-size: 12px;">Dr.Aditya Srivastava</div>
+    </div>
+
+    <div id="login-screen" class="screen active-screen">
+        <div class="login-box">
+            <h2>Candidate Login</h2>
+            <p style="font-size: 12px; color: #666; text-align: center; margin-bottom: 15px;">Credentials pre-filled. Click Login or use Skip button.</p>
+            
+            <label style="font-weight: bold; font-size: 11px; color: #555;">Login ID:</label>
+            <input type="text" id="userid" value="Dr.Aditya Srivastava">
+            
+            <label style="font-weight: bold; font-size: 11px; color: #555;">Password:</label>
+            <input type="password" id="password" value="confirm">
+            
+            <button onclick="login()">Login</button>
+            <button onclick="bypassLogin()" class="btn-bypass">Skip Login (Direct Entry)</button>
+            <p id="login-error" style="color: red; font-size: 12px; margin-top: 10px; display: none; text-align: center;">Invalid Credentials!</p>
+        </div>
+    </div>
+
+    <div id="test-screen" class="screen">
+        <div class="left-panel">
+            <div class="tabs" id="subject-tabs">
+                <div class="tab active" onclick="switchSubject(this, 'physics')">Physics</div>
+                <div class="tab" onclick="switchSubject(this, 'chemistry')">Chemistry</div>
+                <div class="tab" onclick="switchSubject(this, 'botany')">Botany</div>
+                <div class="tab" onclick="switchSubject(this, 'zoology')">Zoology</div>
+            </div>
+            
+            <div class="question-area">
+                <div style="display:flex; justify-content: space-between; border-bottom: 1px solid #ccc; padding-bottom: 8px; margin-bottom: 12px;">
+                    <b id="q-no-display">Question No. 1</b>
+                    <span style="color:var(--ans-green); font-weight:bold; font-size:12px;">Marks: +4 / -1</span>
+                </div>
+                <div class="question-text" id="question-text">Loading...</div>
+                <ul class="options" id="options-list">
+                    </ul>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-save" onclick="saveAndNext()">Save & Next</button>
+                <button class="btn btn-clear" onclick="clearResponse()">Clear</button>
+                <button class="btn btn-review" onclick="markForReview()">Mark for Review</button>
+                <button class="btn btn-submit" onclick="submitTestConf()">Submit</button>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <div class="timer-box">Time Left: <span id="timer">200:00</span></div>
+            <div class="palette-legends">
+                <div class="legend"><div class="badge" style="background:var(--not-visited)"></div> Not Visited</div>
+                <div class="legend"><div class="badge ans"></div> Answered</div>
+                <div class="legend"><div class="badge not-ans"></div> Not Ans</div>
+                <div class="legend"><div class="badge review"></div> Marked</div>
+            </div>
+            <div style="background:var(--nta-blue); color:white; text-align:center; padding: 4px; font-weight: bold; font-size: 12px;">Question Palette</div>
+            <div class="grid-container" id="question-palette">
+                </div>
+        </div>
+    </div>
+
+    <div id="result-screen" class="screen">
+        <div class="result-card">
+            <h2>Scorecard & Diagnostics</h2>
+            
+            <div class="score-row"><span>Total Questions:</span> <b>180</b></div>
+            <div class="score-row"><span>Total Possible Marks:</span> <b>720</b></div>
+            <div class="score-row"><span>Marks Obtained:</span> <span class="score-bold" id="res-marks">0</span></div>
+            <div class="score-row"><span>Percentage:</span> <b id="res-percent">0%</b></div>
+            <hr style="margin: 15px 0; border: 1px solid #ccc;">
+            
+            <div class="score-row"><span>Estimated All India Rank (AIR):</span> <b id="res-rank" style="color: #e67e22;">-</b></div>
+            <div class="score-row"><span>Predicted College:</span> <b id="res-college" style="color:var(--nta-blue); text-align:right;">-</b></div>
+
+            <div id="res-motivation" class="motivation"></div>
+
+            <div class="weak-topics">
+                <h3>Recommended Topics to Re-study:</h3>
+                <ul id="res-weak-topics"></ul>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // --- DATABASE ---
+    var questionDB = {
+        physics: [
+            { id: 'P1', text: "The dimensional formula of Planck's constant (h) is equivalent to that of:", options: ["Angular momentum", "Linear momentum", "Energy", "Force"], correct: 0, topic: "Units and Measurements" },
+            { id: 'P2', text: "Evaluate the mathematical tools basic integral: ∫(x²)dx within limits 1 to 2.", options: ["7/3", "8/3", "3/7", "1"], correct: 0, topic: "Mathematical Tools" },
+            { id: 'P3', text: "Which of the following is not a unit of time?", options: ["Leap year", "Microsecond", "Lunar month", "Light year"], correct: 3, topic: "Units and Measurements" }
+        ],
+        chemistry: [
+            { id: 'C1', text: "The number of moles present in 18g of pure H₂O is:", options: ["1 mole", "2 moles", "10 moles", "0.1 mole"], correct: 0, topic: "Mole Concept Basics" },
+            { id: 'C2', text: "The maximum number of electrons that can be held inside a d-subshell is:", options: ["2", "6", "10", "14"], correct: 2, topic: "Atomic Structure" },
+            { id: 'C3', text: "Which property among the following is categorized as intensive?", options: ["Mass", "Volume", "Temperature", "Enthalpy"], correct: 2, topic: "Thermodynamics Basics" }
+        ],
+        botany: [
+            { id: 'B1', text: "The definitive Cell Theory was collectively formulated and brought forward by:", options: ["Schleiden and Schwann", "Robert Hooke", "Anton von Leeuwenhoek", "Rudolf Virchow"], correct: 0, topic: "Discovery of the Cell & Cell Theory" },
+            { id: 'B2', text: "Which of the listed options completely lack a structural cell wall entirely?", options: ["Bacteria", "Mycoplasma", "Fungi", "Blue-green algae"], correct: 1, topic: "Types of Cell" },
+            { id: 'B3', text: "The classic 70S ribosomes found inside prokaryotes consist of which two functional subunits?", options: ["50S and 30S", "40S and 30S", "60S and 40S", "50S and 20S"], correct: 0, topic: "Prokaryotic cell Structure" }
+        ],
+        zoology: [
+            { id: 'Z1', text: "Functional Gap junctions are characteristically and most distinctively found in:", options: ["Skeletal muscle", "Cardiac muscle", "Smooth muscle", "Nervous tissue"], correct: 1, topic: "Cell Junctions & Muscular Tissue" },
+            { id: 'Z2', text: "The most abundantly distributed and structurally diverse tissue in the human framework is:", options: ["Epithelial tissue", "Connective tissue", "Muscular tissue", "Neural tissue"], correct: 1, topic: "Connective Tissue" },
+            { id: 'Z3', text: "The delicate single-layered inner lining of blood vessels (endothelium) is formed of:", options: ["Simple squamous epithelium", "Simple cuboidal epithelium", "Simple columnar epithelium", "Stratified squamous epithelium"], correct: 0, topic: "Epithelium Tissue" }
+        ]
+    };
+
+    var subjects = ['physics', 'chemistry', 'botany', 'zoology'];
+    var testData = {};
+
+    for (var s = 0; s < subjects.length; s++) {
+        var sub = subjects[s];
+        testData[sub] = questionDB[sub].slice();
+        var count = testData[sub].length;
+        for (var i = count + 1; i <= 45; i++) {
+            testData[sub].push({
+                id: sub.charAt(0).toUpperCase() + i,
+                text: "NEET Mock Practice Question " + i + " for " + sub.toUpperCase() + ".<br><br><i>[NCERT Core syllabus matching matrix block].</i>",
+                options: ["Option Statement A", "Option Statement B", "Option Statement C", "Option Statement D"],
+                correct: Math.floor(Math.random() * 4),
+                topic: "Advanced Revision Tracker (" + sub.charAt(0).toUpperCase() + sub.slice(1) + ")"
+            });
+        }
+    }
+
+    var currentSubject = 'physics';
+    var currentIndex = 0; 
+    var timeRemaining = 200 * 60; 
+    var timerInterval;
+    var userResponses = { physics: [], chemistry: [], botany: [], zoology: [] };
+    
+    for (var s = 0; s < subjects.length; s++) {
+        for(var i=0; i<45; i++){
+            userResponses[subjects[s]].push({ selected: null, status: 0 });
+        }
+    }
+
+    function entryGranted() {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('test-screen').style.display = 'flex';
+        document.getElementById('candidate-name').style.display = 'block';
+        startTimer();
+        loadQuestion(0);
+        renderPalette();
+    }
+
+    function login() {
+        var uid = document.getElementById('userid').value.trim();
+        var pass = document.getElementById('password').value.trim();
+        if (uid === "Dr.Aditya Srivastava" && pass === "confirm") {
+            entryGranted();
+        } else {
+            document.getElementById('login-error').style.display = 'block';
+        }
+    }
+
+    function bypassLogin() {
+        entryGranted();
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(function() {
+            if(timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                submitTest();
+            } else {
+                timeRemaining--;
+                var m = Math.floor(timeRemaining / 60);
+                var s = timeRemaining % 60;
+                document.getElementById('timer').innerText = m + ":" + (s < 10 ? '0':'') + s;
+            }
+        }, 1000);
+    }
+
+    function switchSubject(element, sub) {
+        currentSubject = sub;
+        currentIndex = 0;
+        var tabs = document.querySelectorAll('.tab');
+        for(var i=0; i<tabs.length; i++) tabs[i].classList.remove('active');
+        element.classList.add('active');
+        loadQuestion(0);
+    }
+
+    function loadQuestion(index) {
+        currentIndex = index;
+        var qData = testData[currentSubject][index];
+        var state = userResponses[currentSubject][index];
+
+        if(state.status === 0) state.status = 1; 
+
+        var qOffset = 0;
+        if(currentSubject==='chemistry') qOffset = 45;
+        if(currentSubject==='botany') qOffset = 90;
+        if(currentSubject==='zoology') qOffset = 135;
+
+        document.getElementById('q-no-display').innerText = "Question No. " + (qOffset + index + 1);
+        document.getElementById('question-text').innerHTML = qData.text;
+
+        var optsList = document.getElementById('options-list');
+        optsList.innerHTML = '';
+        for(var i=0; i<qData.options.length; i++) {
+            var isChecked = state.selected === i ? 'checked' : '';
+            optsList.innerHTML += '<li><label style="cursor:pointer; display:flex; align-items:center; width:100%;">' +
+                '<input type="radio" name="option" value="' + i + '" ' + isChecked + '> ' + qData.options[i] + '</label></li>';
+        }
+        renderPalette();
+    }
+
+    function getSelectedOption() {
+        var radios = document.getElementsByName('option');
+        for(var i=0; i<radios.length; i++) {
+            if(radios[i].checked) return parseInt(radios[i].value);
+        }
+        return null;
+    }
+
+    function saveAndNext() {
+        var sel = getSelectedOption();
+        var state = userResponses[currentSubject][currentIndex];
+        if (sel !== null) { state.selected = sel; state.status = 2; } 
+        else { state.status = 1; }
+        goToNext();
+    }
+
+    function clearResponse() {
+        var radios = document.getElementsByName('option');
+        for(var i=0; i<radios.length; i++) radios[i].checked = false;
+        userResponses[currentSubject][currentIndex].selected = null;
+        userResponses[currentSubject][currentIndex].status = 1; 
+        renderPalette();
+    }
+
+    function markForReview() {
+        var sel = getSelectedOption();
+        var state = userResponses[currentSubject][currentIndex];
+        if (sel !== null) { state.selected = sel; state.status = 4; } 
+        else { state.status = 3; }
+        goToNext();
+    }
+
+    function goToNext() {
+        if (currentIndex < 44) { loadQuestion(currentIndex + 1); } 
+        else { renderPalette(); }
+    }
+
+    function renderPalette() {
+        var palette = document.getElementById('question-palette');
+        palette.innerHTML = '';
+        for(var i=0; i<45; i++) {
+            var state = userResponses[currentSubject][i];
+            var cssClass = 'q-btn';
+            if (state.status === 1) cssClass += ' not-ans';
+            else if (state.status === 2) cssClass += ' ans';
+            else if (state.status === 3) cssClass += ' review';
+            else if (state.status === 4) cssClass += ' ans-review';
+
+            palette.innerHTML += '<button class="' + cssClass + '" onclick="loadQuestion(' + i + ')">' + (i+1) + '</button>';
+        }
+    }
+
+    function submitTestConf() {
+        if(confirm("Are you sure you want to end and submit your exam?")) { submitTest(); }
+    }
+
+    function submitTest() {
+        clearInterval(timerInterval);
+        document.getElementById('test-screen').style.display = 'none';
+        document.getElementById('result-screen').style.display = 'flex';
+        calculateResults();
+    }
+
+    function calculateResults() {
+        var totalMarks = 0;
+        var weakTopics = [];
+
+        for(var s=0; s<subjects.length; s++) {
+            var sub = subjects[s];
+            for(var i=0; i<45; i++) {
+                var state = userResponses[sub][i];
+                var actualQ = testData[sub][i];
+                
+                if (state.status === 2 || state.status === 4) {
+                    if (state.selected === actualQ.correct) { totalMarks += 4; } 
+                    else { totalMarks -= 1; if(weakTopics.indexOf(actualQ.topic) === -1) weakTopics.push(actualQ.topic); }
+                } else {
+                    if(!actualQ.topic.includes('Advanced Revision') && weakTopics.indexOf(actualQ.topic) === -1) {
+                        weakTopics.push(actualQ.topic);
+                    }
+                }
+            }
+        }
+
+        var percentage = ((totalMarks / 720) * 100).toFixed(2);
+        document.getElementById('res-marks').innerText = totalMarks + " / 720";
+        document.getElementById('res-percent').innerText = percentage + "%";
+
+        var rank, college, motivationHTML = '';
+        
+        if(totalMarks >= 620) {
+            rank = Math.floor(Math.random() * 3000) + 500;
+            college = "Top Government Medical College (MAMC Delhi / KGMU Lucknow)";
+            motivationHTML = "<b>Brilliant Performance!</b> Dr. Aditya Srivastava, your hard work has paid off. You have cleanly locked an elite Government medical seat.";
+        } else if (totalMarks >= 590) {
+            rank = Math.floor(Math.random() * 15000) + 4000;
+            college = "State Government Medical College (Allotted via State Quota)";
+            motivationHTML = "<b>Excellent Work!</b> You are safely resting right inside the secure cutoff boundaries of a coveted Govt Medical Seat.";
+        } else {
+            rank = Math.floor(Math.random() * 300000) + 50000;
+            college = "Private Medical Setup / Central Deemed University Channel";
+            motivationHTML = "<b>Do not lose heart, Dr. Aditya!</b> Remember: 'Every master was once a beginner who refused to quit.' Your marks right now aren't sufficient to lock down a Government College seat, but that is exactly why we practice. <br><br><b>Your Direct Action Plan:</b> Treat this score as a diagnostic blueprint. Open your NCERT lines for those structural tissue layers, lock down your calculation dimensions in Physics, and practice targeted revision tracks. Consistency changes everything. You can absolutely do this!";
+        }
+
+        document.getElementById('res-rank').innerText = rank;
+        document.getElementById('res-college').innerText = college;
+        document.getElementById('res-motivation').innerHTML = motivationHTML;
+
+        var topicsList = document.getElementById('res-weak-topics');
+        topicsList.innerHTML = '';
+        var customCount = 0;
+        for(var t=0; t<weakTopics.length; t++) {
+            if(!weakTopics[t].includes('Advanced Revision')) {
+                topicsList.innerHTML += "<li>" + weakTopics[t] + "</li>";
+                customCount++;
+            }
+        }
+        if(customCount === 0) {
+            topicsList.innerHTML = "<li style='color:green;'>Excellent work! Review mock structures to push scores up.</li>";
+        }
+    }
+</script>
+</body>
+</html>
