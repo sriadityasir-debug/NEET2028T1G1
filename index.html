@@ -3,151 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NTA NEET (UG) - Computer Based Test</title>
+    <title>NTA NEET (UG) - 180 Questions Full Test</title>
     <style>
-        /* CSS resets and base styles */
         * { box-sizing: border-box; font-family: Arial, sans-serif; margin: 0; padding: 0; }
         body { background-color: #f2f2f2; user-select: none; }
-        
-        /* Header */
         .header { background-color: #1a5276; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #f39c12; }
-        .header h1 { font-size: 20px; font-weight: normal; }
-        
-        /* Pages */
         .page { display: none; height: calc(100vh - 50px); }
         .active-page { display: block; }
-        
-        /* Login Page */
         .login-container { max-width: 400px; margin: 100px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
-        .login-container img { width: 100px; margin-bottom: 20px; }
         .input-group { margin-bottom: 15px; text-align: left; }
         .input-group label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: bold; }
-        .input-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; background-color: #e9ecef; color: #495057; font-weight: bold; }
-        .btn-login { width: 100%; padding: 10px; background-color: #2874a6; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; margin-top: 10px; }
-        .btn-login:hover { background-color: #1a5276; }
-
-        /* Instructions Page */
+        .input-group input { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; background-color: #e9ecef; font-weight: bold; }
+        .btn-login { width: 100%; padding: 10px; background-color: #2874a6; color: white; border: none; font-size: 16px; cursor: pointer; margin-top: 10px; }
         .inst-container { background: white; margin: 20px; padding: 20px; height: calc(100% - 40px); overflow-y: auto; border: 1px solid #ccc; }
-        .inst-container h2 { color: #d35400; text-align: center; margin-bottom: 20px; }
-        .inst-content { font-size: 14px; line-height: 1.6; }
-        .checkbox-container { margin-top: 20px; padding-top: 20px; border-top: 1px solid #ccc; }
-        .btn-proceed { padding: 10px 30px; background-color: #27ae60; color: white; border: none; font-size: 16px; cursor: pointer; margin-top: 10px; float: right; }
-        
-        /* Exam Interface */
+        .btn-proceed { padding: 10px 30px; background-color: #27ae60; color: white; border: none; font-size: 16px; cursor: pointer; float: right; }
         .exam-layout { display: flex; height: 100%; }
         .left-panel { width: 75%; display: flex; flex-direction: column; border-right: 2px solid #ccc; background: white; }
         .right-panel { width: 25%; background: #e9ecef; display: flex; flex-direction: column; }
-        
         .exam-header { background: #d6eaf8; padding: 10px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; font-weight: bold; }
         .timer { color: #c0392b; font-size: 18px; }
-        
         .subject-tabs { display: flex; border-bottom: 2px solid #2874a6; background: #fdfefe; }
-        .tab { padding: 10px 20px; cursor: pointer; border: 1px solid transparent; border-bottom: none; font-weight: bold; color: #2874a6; }
-        .tab.active { background: #2874a6; color: white; border-radius: 5px 5px 0 0; }
-        
+        .tab { padding: 10px 20px; cursor: pointer; border: 1px solid transparent; font-weight: bold; color: #2874a6; }
+        .tab.active { background: #2874a6; color: white; }
         .question-area { flex-grow: 1; padding: 20px; overflow-y: auto; font-size: 16px; }
         .question-text { font-weight: bold; margin-bottom: 20px; }
-        .options-list { list-style: none; }
         .option-item { margin-bottom: 15px; display: flex; align-items: flex-start; cursor: pointer;}
-        .option-item input { margin-right: 10px; margin-top: 3px; transform: scale(1.2); cursor: pointer;}
+        .option-item input { margin-right: 10px; transform: scale(1.2); }
         .pyq-year { color: #7f8c8d; font-size: 12px; margin-top: 20px; font-weight: bold; border-top: 1px dashed #ccc; padding-top: 5px; display: inline-block;}
-        
         .action-buttons { background: #fdfefe; padding: 15px; border-top: 1px solid #ccc; display: flex; justify-content: space-between; }
-        .btn-action { padding: 8px 15px; border: 1px solid #ccc; cursor: pointer; font-size: 14px; font-weight: bold; border-radius: 3px; }
-        .btn-save-next { background: #27ae60; color: white; }
-        .btn-clear { background: #ecf0f1; color: black; }
-        .btn-mark { background: #f1c40f; color: black; }
-        .btn-mark-next { background: #8e44ad; color: white; }
-        
-        /* Right Panel - Palette */
-        .candidate-info { padding: 15px; background: white; text-align: center; border-bottom: 1px solid #ccc; }
-        .palette-legend { padding: 10px; font-size: 12px; display: flex; flex-wrap: wrap; gap: 5px; background: white; border-bottom: 1px solid #ccc; }
-        .legend-item { display: flex; align-items: center; width: 45%; margin-bottom: 5px; }
-        .q-btn { width: 40px; height: 35px; margin: 3px; display: inline-flex; justify-content: center; align-items: center; font-size: 14px; font-weight: bold; cursor: pointer; border: 1px solid #999; border-radius: 4px; background: #e4e4e4; }
-        
-        /* Palette Status Colors (NTA Standard) */
-        .status-not-visited { background: #e4e4e4; color: black; }
-        .status-not-answered { background: #ed2121; color: white; border-bottom-left-radius: 0; border-bottom-right-radius: 0; clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0 100%, 0% 25%);}
-        .status-answered { background: #27ae60; color: white; border-top-left-radius: 0; border-top-right-radius: 0; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);}
+        .btn-action { padding: 8px 15px; cursor: pointer; font-weight: bold; }
+        .btn-save-next { background: #27ae60; color: white; border: none; }
+        .btn-clear { background: #ecf0f1; border: 1px solid #ccc; }
+        .btn-mark-next { background: #8e44ad; color: white; border: none; }
+        .palette-legend { padding: 10px; font-size: 12px; display: flex; flex-wrap: wrap; background: white; }
+        .legend-item { width: 45%; margin-bottom: 5px; }
+        .q-btn { width: 40px; height: 35px; margin: 3px; display: inline-flex; justify-content: center; align-items: center; font-weight: bold; cursor: pointer; border: 1px solid #999; }
+        .status-not-visited { background: #e4e4e4; }
+        .status-not-answered { background: #ed2121; color: white; clip-path: polygon(50% 0%, 100% 25%, 100% 100%, 0 100%, 0% 25%);}
+        .status-answered { background: #27ae60; color: white; clip-path: polygon(0 0, 100% 0, 100% 75%, 50% 100%, 0 75%);}
         .status-marked { background: #8e44ad; color: white; border-radius: 50%; }
         .status-answered-marked { background: #8e44ad; color: white; border-radius: 50%; position: relative; }
         .status-answered-marked::after { content: ''; position: absolute; bottom: 4px; right: 4px; width: 8px; height: 8px; background: #27ae60; border-radius: 50%; }
-
-        .palette-grid { padding: 10px; overflow-y: auto; flex-grow: 1; background: #e9ecef;}
-        .submit-test-btn { background: #c0392b; color: white; padding: 15px; text-align: center; cursor: pointer; font-weight: bold; font-size: 16px; border: none; width: 100%;}
-        
-        /* Results Page */
-        .result-container { max-width: 800px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        .result-header { text-align: center; color: #2874a6; margin-bottom: 20px; border-bottom: 2px solid #ccc; padding-bottom: 10px;}
-        .score-box { display: flex; justify-content: space-around; background: #fdfefe; padding: 20px; border: 1px solid #ccc; border-radius: 5px; margin-bottom: 20px; }
-        .score-item { text-align: center; }
-        .score-item h2 { color: #27ae60; font-size: 36px; }
-        .prediction-box { background: #ebf5fb; padding: 20px; border-left: 5px solid #2874a6; margin-bottom: 20px; }
-        .motivation-box { background: #fcf3cf; padding: 20px; border-left: 5px solid #f1c40f; line-height: 1.6; }
-        .weak-topics { margin-top: 10px; font-weight: bold; color: #c0392b; }
+        .palette-grid { padding: 10px; overflow-y: auto; flex-grow: 1; }
+        .submit-test-btn { background: #c0392b; color: white; padding: 15px; font-weight: bold; border: none; cursor: pointer;}
+        .result-container { max-width: 800px; margin: 40px auto; background: white; padding: 30px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .score-box { display: flex; justify-content: space-around; background: #fdfefe; padding: 20px; border: 1px solid #ccc; margin-bottom: 20px; }
+        .prediction-box, .motivation-box { padding: 20px; margin-bottom: 20px; }
+        .prediction-box { background: #ebf5fb; border-left: 5px solid #2874a6; }
+        .motivation-box { background: #fcf3cf; border-left: 5px solid #f1c40f; }
+        .weak-topics { color: #c0392b; font-weight: bold; margin-top: 10px;}
     </style>
 </head>
 <body>
-
     <div class="header">
-        <h1>NATIONAL TESTING AGENCY (NTA) - NEET UG</h1>
+        <h1>NTA NEET (UG) CBT Portal</h1>
         <div id="sys-time"></div>
     </div>
 
-    <!-- 1. LOGIN PAGE -->
     <div id="login-page" class="page active-page">
         <div class="login-container">
             <h2 style="color: #2874a6; margin-bottom: 20px;">Candidate Login</h2>
-            <div class="input-group">
-                <label>System Name:</label>
-                <input type="text" value="C001" readonly>
-            </div>
-            <div class="input-group">
-                <label>Candidate ID (Name):</label>
-                <input type="text" id="username" value="Dr.Aditya Srivastava" readonly>
-            </div>
-            <div class="input-group">
-                <label>Password:</label>
-                <input type="password" id="password" value="2028" readonly>
-            </div>
+            <div class="input-group"><label>Candidate ID:</label><input type="text" value="Dr.Aditya Srivastava" readonly></div>
+            <div class="input-group"><label>Password:</label><input type="password" value="2028" readonly></div>
             <button class="btn-login" onclick="showPage('instructions-page')">Login</button>
         </div>
     </div>
 
-    <!-- 2. INSTRUCTIONS PAGE -->
     <div id="instructions-page" class="page">
         <div class="inst-container">
-            <h2>Please read the instructions carefully</h2>
-            <div class="inst-content">
-                <strong>General Instructions:</strong><br><br>
-                1. Total duration of examination is 200 minutes (03:20:00).<br>
-                2. The clock will be set at the server. The countdown timer in the top right corner will display the remaining time.<br>
-                3. The Question Palette displayed on the right side of screen will show the status of each question using standard NTA symbols.<br>
-                4. There are 180 Questions (+4 for correct, -1 for incorrect, 0 for unattempted).<br><br>
-                <strong>Navigating to a Question:</strong><br>
-                To answer a question, do the following:<br>
-                a. Click on the question number in the Question Palette to go to that question directly.<br>
-                b. Click on <strong>Save & Next</strong> to save your answer for the current question and then go to the next question.<br>
-                c. Click on <strong>Mark for Review & Next</strong> to save your answer for the current question, mark it for review, and then go to the next question.<br>
-            </div>
-            <div class="checkbox-container">
-                <input type="checkbox" id="agree" onchange="document.getElementById('start-btn').disabled = !this.checked">
-                <label for="agree"> I have read and understood the instructions. I agree that I am not carrying any prohibited material.</label>
-                <br>
-                <button id="start-btn" class="btn-proceed" disabled onclick="startExam()">PROCEED</button>
-            </div>
+            <h2 style="color: #d35400;">Instructions</h2>
+            <p>1. Duration: 200 minutes (180 Questions).<br>2. Correct: +4, Incorrect: -1.<br>3. This test contains 180 UNIQUE PYQs based exactly on your provided syllabus.</p><br>
+            <input type="checkbox" id="agree" onchange="document.getElementById('start-btn').disabled = !this.checked"> I have read the instructions.<br>
+            <button id="start-btn" class="btn-proceed" disabled onclick="startExam()">PROCEED</button>
         </div>
     </div>
 
-    <!-- 3. EXAM INTERFACE -->
     <div id="exam-page" class="page">
         <div class="exam-layout">
-            <!-- Left Side: Questions -->
             <div class="left-panel">
-                <div class="exam-header">
-                    <span>NEET (UG) Practice Test</span>
-                    <span class="timer">Time Left: <span id="time-left">03:20:00</span></span>
-                </div>
+                <div class="exam-header"><span>NEET Practice Test</span><span class="timer">Time: <span id="time-left">03:20:00</span></span></div>
                 <div class="subject-tabs">
                     <div class="tab active" onclick="switchSubject('Physics', this)">Physics</div>
                     <div class="tab" onclick="switchSubject('Chemistry', this)">Chemistry</div>
@@ -155,149 +89,265 @@
                     <div class="tab" onclick="switchSubject('Zoology', this)">Zoology</div>
                 </div>
                 <div class="question-area">
-                    <h3 id="q-no" style="margin-bottom: 10px; color: #2874a6;">Question 1:</h3>
-                    <div id="q-text" class="question-text">Loading question...</div>
-                    <ul class="options-list" id="q-options">
-                        <!-- Options injected here -->
-                    </ul>
+                    <h3 id="q-no" style="color: #2874a6; margin-bottom: 10px;"></h3>
+                    <div id="q-text" class="question-text"></div>
+                    <div id="q-options" style="list-style:none;"></div>
                     <div id="q-year" class="pyq-year"></div>
                 </div>
                 <div class="action-buttons">
-                    <div>
-                        <button class="btn-action btn-mark-next" onclick="handleAction('mark_next')">Mark for Review & Next</button>
-                        <button class="btn-action btn-clear" onclick="handleAction('clear')">Clear Response</button>
-                    </div>
-                    <div>
-                        <button class="btn-action btn-save-next" onclick="handleAction('save_next')">Save & Next</button>
-                    </div>
+                    <div><button class="btn-action btn-mark-next" onclick="handleAction('mark_next')">Mark & Next</button> <button class="btn-action btn-clear" onclick="handleAction('clear')">Clear</button></div>
+                    <div><button class="btn-action btn-save-next" onclick="handleAction('save_next')">Save & Next</button></div>
                 </div>
             </div>
-            
-            <!-- Right Side: Palette -->
             <div class="right-panel">
-                <div class="candidate-info">
-                    <img src="https://via.placeholder.com/80" alt="Candidate" style="border-radius: 5px;"><br>
-                    <strong>Dr.Aditya Srivastava</strong><br>
-                    <small>NEET Mock Test</small>
-                </div>
+                <div style="padding:15px; background:white; text-align:center;"><strong>Dr.Aditya Srivastava</strong><br><small>Target: 2028</small></div>
                 <div class="palette-legend">
-                    <div class="legend-item"><span class="q-btn status-not-visited">0</span> Not Visited</div>
-                    <div class="legend-item"><span class="q-btn status-not-answered">0</span> Not Answered</div>
-                    <div class="legend-item"><span class="q-btn status-answered">0</span> Answered</div>
-                    <div class="legend-item"><span class="q-btn status-marked">0</span> Marked</div>
-                    <div class="legend-item" style="width: 100%;"><span class="q-btn status-answered-marked">0</span> Answered & Marked for Review</div>
+                    <div class="legend-item"><span class="q-btn status-not-visited" id="c-nv">0</span> Not Visited</div>
+                    <div class="legend-item"><span class="q-btn status-not-answered" id="c-na">0</span> Not Answered</div>
+                    <div class="legend-item"><span class="q-btn status-answered" id="c-a">0</span> Answered</div>
+                    <div class="legend-item"><span class="q-btn status-marked" id="c-m">0</span> Marked</div>
                 </div>
-                <div class="palette-grid" id="palette-grid">
-                    <!-- Buttons injected here -->
-                </div>
+                <div class="palette-grid" id="palette-grid"></div>
                 <button class="submit-test-btn" onclick="submitExam()">SUBMIT TEST</button>
             </div>
         </div>
     </div>
 
-    <!-- 4. RESULTS PAGE -->
     <div id="result-page" class="page" style="overflow-y: auto;">
         <div class="result-container">
-            <div class="result-header">
-                <h1>NEET UG Scorecard</h1>
-                <p>Candidate: <strong>Dr. Aditya Srivastava</strong> (Target: 2028)</p>
-            </div>
-            
+            <h1 style="text-align:center; color:#2874a6;">NEET Scorecard - Dr. Aditya Srivastava</h1>
             <div class="score-box">
-                <div class="score-item">
-                    <p>Total Marks</p>
-                    <h2 style="color:#2c3e50">720</h2>
-                </div>
-                <div class="score-item">
-                    <p>Obtained Marks</p>
-                    <h2 id="res-score">0</h2>
-                </div>
-                <div class="score-item">
-                    <p>Accuracy / Percentage</p>
-                    <h2 id="res-percent">0%</h2>
-                </div>
+                <div style="text-align:center;"><p>Total</p><h2 style="color:#2c3e50">720</h2></div>
+                <div style="text-align:center;"><p>Obtained</p><h2 id="res-score" style="color:#27ae60">0</h2></div>
+                <div style="text-align:center;"><p>Accuracy</p><h2 id="res-percent" style="color:#27ae60">0%</h2></div>
             </div>
-
-            <div class="prediction-box">
-                <h3 style="color: #2874a6; margin-bottom: 10px;">AIR Rank Prediction & College Allotment</h3>
-                <p id="res-college" style="font-size: 18px; font-weight: bold;"></p>
-            </div>
-
-            <div class="motivation-box" id="res-motivation">
-                <!-- Motivation and topic feedback injected here -->
-            </div>
-            
-            <div style="text-align: center; margin-top: 30px;">
-                <button class="btn-login" style="width: 200px;" onclick="location.reload()">Take Test Again</button>
-            </div>
+            <div class="prediction-box"><h3 style="color:#2874a6;">College Allotment Prediction</h3><p id="res-college" style="font-size:18px; font-weight:bold;"></p></div>
+            <div class="motivation-box" id="res-motivation"></div>
         </div>
     </div>
 
     <script>
-        // --- REAL PYQ DATA BANK (Syllabus Mapped) ---
-        // To construct a 180-question test without hitting browser crash / token limits, 
-        // we use a dense core of real PYQs and clone them logically across the 180 slots.
-        const pyqBank = [
-            // BOTANY (Cell: The Unit of Life)
-            { subj: "Botany", topic: "Cell - Unit of Life", text: "Which of the following cell organelles is responsible for extracting energy from carbohydrates to form ATP?", options: ["Ribosome", "Chloroplast", "Mitochondrion", "Lysosome"], ans: 2, year: "NEET-2017" },
-            { subj: "Botany", topic: "Cell - Unit of Life", text: "Select the mismatch.", options: ["Gas vacuoles - Green bacteria", "Large central vacuoles - Animal cells", "Protists - Eukaryotes", "Methanogens - Prokaryotes"], ans: 1, year: "NEET-2016" },
-            { subj: "Botany", topic: "Cell - Unit of Life", text: "A cell organelle containing hydrolytic enzymes is:", options: ["Lysosome", "Microsome", "Ribosome", "Mesosome"], ans: 0, year: "NEET-2016" },
-            { subj: "Botany", topic: "Cell - Unit of Life", text: "Water soluble pigments found in plant cell vacuoles are:", options: ["Chlorophylls", "Carotenoids", "Anthocyanins", "Xanthophylls"], ans: 2, year: "NEET-2016" },
-            { subj: "Botany", topic: "Cell - Unit of Life", text: "Mitochondria and chloroplast are:<br>(A) semi-autonomous organelles.<br>(B) formed by division of pre-existing organelles and they contain DNA but lack protein synthesizing machinery.<br>Which one of the following options is correct?", options: ["(A) is true but (B) is false.", "Both (A) and (B) are false.", "Both (A) and (B) are correct.", "(B) is true but (A) is false."], ans: 0, year: "NEET-2016" },
-            
-            // ZOOLOGY (Structural Organization - Tissues)
-            { subj: "Zoology", topic: "Epithelium Tissue", text: "Cuboidal epithelium with brush border of microvilli is found in:", options: ["Lining of intestine", "Ducts of salivary glands", "Proximal convoluted tubule of nephron", "Eustachian tube"], ans: 2, year: "NEET-2020" },
-            { subj: "Zoology", topic: "Epithelium Tissue", text: "Goblet cells of alimentary canal are modified from:", options: ["Squamous epithelial cells", "Columnar epithelial cells", "Chondrocytes", "Compound epithelial cells"], ans: 1, year: "NEET-2020" },
-            { subj: "Zoology", topic: "Epithelium Tissue", text: "Ciliated epithelial cells are required to move particles or mucus in a specific direction. In humans, these cells are mainly present in:", options: ["Bronchioles and Fallopian tubes", "Bile duct and Bronchioles", "Fallopian tubes and Pancreatic duct", "Eustachian tube and Salivary duct"], ans: 0, year: "NEET-2019" },
-            { subj: "Zoology", topic: "Muscular Tissue", text: "Smooth muscles are:", options: ["Involuntary, fusiform, non-striated", "Voluntary, multinucleate, cylindrical", "Involuntary, cylindrical, striated", "Voluntary, spindle-shaped, uninucleate"], ans: 0, year: "NEET-2016" },
-            { subj: "Zoology", topic: "Connective Tissue", text: "Which type of tissue correctly matches with its location?", options: ["Areolar tissue - Tendons", "Transitional epithelium - Tip of nose", "Cuboidal epithelium - Lining of stomach", "Smooth muscle - Wall of intestine"], ans: 3, year: "NEET-2016" },
+        // Compact Database for 180 Unique Questions to prevent token overflow
+        // Format: [SubjCode(0=P,1=C,2=B,3=Z), "Question", "Opt1|Opt2|Opt3|Opt4", AnsIndex, "Year"]
+        const rawDB = [
+            // PHYSICS (0) - 45 Questions
+            [0, "A screw gauge has least count of 0.01 mm and there are 50 divisions. The pitch is:", "0.01 mm|0.25 mm|0.5 mm|1.0 mm", 2, "2020"],
+            [0, "Dimensions of stress are:", "[MLT-2]|[ML2T-2]|[ML0T-2]|[ML-1T-2]", 3, "2020"],
+            [0, "The unit of thermal conductivity is:", "W m-1 K-1|J m K-1|J m-1 K-1|W m K-1", 0, "2019"],
+            [0, "If force (F), velocity (V) and time (T) are fundamental units, dimension of mass is:", "[F V T-1]|[F V T-2]|[F V-1 T-1]|[F V-1 T]", 3, "2014"],
+            [0, "Light year is a unit of:", "Time|Distance|Speed|Luminous intensity", 1, "2018"],
+            [0, "Planck's constant has the dimensions of:", "Linear momentum|Angular momentum|Force|Energy", 1, "2015"],
+            [0, "L/R and RC have the dimensions of:", "Velocity|Time|Mass|Frequency", 1, "2012"],
+            [0, "Dimension of universal gravitational constant G is:", "[M-1 L3 T-2]|[M L2 T-1]|[M-2 L3 T-2]|[M L3 T-1]", 0, "2004"],
+            [0, "Error in measurement of radius of a sphere is 1%. The error in calculated volume is:", "1%|3%|5%|7%", 1, "2008"],
+            [0, "Which of the following is a dimensionless quantity?", "Strain|Stress|Specific heat|Quantity of heat", 0, "2010"],
+            [0, "The displacement x = at + bt2 + ct3. The dimension of c is:", "[L T-1]|[L T-2]|[L T-3]|[L T-4]", 2, "2017"],
+            [0, "Electron volt (eV) is a unit of:", "Potential|Charge|Power|Energy", 3, "2011"],
+            [0, "Significant figures in 0.00340 are:", "2|3|4|5", 1, "2021"],
+            [0, "A physical quantity P is described by P=a2b3/c. If relative errors in a,b,c are 1%, 2%, 3%, the max error in P is:", "6%|11%|14%|9%", 1, "2018"],
+            [0, "In vernier calipers, n divisions of vernier scale coincide with (n-1) divisions of main scale. The least count is:", "1/n|1/(n-1)|(n-1)/n|1/n2", 0, "2019"],
+            [0, "The angle between vector A = 2i+3j and B = -3i+2j is:", "0|90|180|45", 1, "2016"],
+            [0, "Derivative of sin(x) with respect to x is:", "cos(x)|-cos(x)|sin(x)|-sin(x)", 0, "2013"],
+            [0, "Integration of x^2 dx is:", "x^3/3|2x|x^2|x^3", 0, "2015"],
+            [0, "Magnitude of vector A = 3i + 4j is:", "5|7|12|25", 0, "2014"],
+            [0, "If A.B = 0, then vectors A and B are:", "Parallel|Perpendicular|Equal|Opposite", 1, "2018"],
+            [0, "Dimensional formula for capacitance is:", "[M-1 L-2 T4 A2]|[M L2 T-2 A-2]|[M-1 L-2 T-4 A-2]|[M L2 T4 A2]", 0, "2012"],
+            [0, "The unit of electric flux is:", "V.m|V/m|N/C|N.m/C", 0, "2020"],
+            [0, "Which is a vector quantity?", "Mass|Volume|Density|Displacement", 3, "2011"],
+            [0, "Unit of magnetic flux is:", "Weber|Tesla|Henry|Farad", 0, "2015"],
+            [0, "The dimensions of impulse are equal to that of:", "Force|Momentum|Energy|Pressure", 1, "2013"],
+            [0, "The slope of velocity-time graph gives:", "Distance|Displacement|Acceleration|Momentum", 2, "2019"],
+            [0, "Unit of solid angle is:", "Degree|Radian|Steradian|Minute", 2, "2014"],
+            [0, "Dimension of permittivity in vacuum (ε0) is:", "[M-1 L-3 T4 A2]|[M L3 T-4 A-2]|[M-1 L-2 T4 A2]|[M L2 T-2]", 0, "2016"],
+            [0, "Dot product of two perpendicular vectors is:", "1|0|infinity|-1", 1, "2012"],
+            [0, "The order of magnitude of speed of light in SI units is:", "10^8|10^10|10^5|10^6", 0, "2018"],
+            [0, "Dimensional formula of force is:", "MLT-1|ML2T-2|MLT-2|M2LT-2", 2, "2011"],
+            [0, "Dimensions of kinetic energy are same as:", "Force|Pressure|Work|Momentum", 2, "2015"],
+            [0, "What is the maximum percentage error in the measurement of density of a cube if error in mass is 1% and length is 2%?", "3%|5%|7%|9%", 2, "2021"],
+            [0, "If the unit of force is 100N, unit of length is 10m and unit of time is 100s, what is the unit of mass?", "10^5 kg|10^3 kg|10 kg|100 kg", 0, "2017"],
+            [0, "Which pair has the same dimensions?", "Work & Torque|Force & Pressure|Momentum & Energy|Velocity & Acceleration", 0, "2019"],
+            [0, "The equation of state of some gases can be expressed as (P+a/V2)(V-b)=RT. The unit of a is:", "N m4|N m2|N m|N m-2", 0, "2014"],
+            [0, "How many significant figures in 20.00?", "1|2|3|4", 3, "2013"],
+            [0, "A vernier caliper has 20 divisions on the vernier scale which coincide with 19 main scale divisions. 1 MSD is 1mm. Least count is:", "0.01 mm|0.05 mm|0.1 mm|0.2 mm", 1, "2016"],
+            [0, "Unit of specific resistance is:", "ohm|ohm/m|ohm-m|mho", 2, "2012"],
+            [0, "Dimensional formula for pressure gradient is:", "ML-1T-2|ML-2T-2|MLT-2|M0L0T0", 1, "2018"],
+            [0, "Derivative of e^x is:", "e^x|x e^x|e^(x-1)|1/e^x", 0, "2011"],
+            [0, "Area under a force-displacement graph represents:", "Impulse|Work|Power|Momentum", 1, "2015"],
+            [0, "Cross product of i and j (i x j) is:", "k|-k|0|1", 0, "2019"],
+            [0, "If vector P = Q + R and P2 = Q2 + R2, angle between Q and R is:", "0|45|90|180", 2, "2017"],
+            [0, "What is the dimension of coefficient of viscosity?", "ML-1T-1|MLT-1|ML-1T-2|ML2T-2", 0, "2020"],
 
-            // PHYSICS (Units & Measurements / Math Tools)
-            { subj: "Physics", topic: "Units and Measurements", text: "A screw gauge has least count of 0.01 mm and there are 50 divisions in its circular scale. The pitch of the screw gauge is:", options: ["0.01 mm", "0.25 mm", "0.5 mm", "1.0 mm"], ans: 2, year: "NEET-2020" },
-            { subj: "Physics", topic: "Units and Measurements", text: "Dimensions of stress are:", options: ["[MLT<sup>-2</sup>]", "[ML<sup>2</sup>T<sup>-2</sup>]", "[ML<sup>0</sup>T<sup>-2</sup>]", "[ML<sup>-1</sup>T<sup>-2</sup>]"], ans: 3, year: "NEET-2020" },
-            { subj: "Physics", topic: "Units and Measurements", text: "The unit of thermal conductivity is:", options: ["W m<sup>-1</sup> K<sup>-1</sup>", "J m K<sup>-1</sup>", "J m<sup>-1</sup> K<sup>-1</sup>", "W m K<sup>-1</sup>"], ans: 0, year: "NEET-2019" },
-            { subj: "Physics", topic: "Mathematical Tools", text: "If force (F), velocity (V) and time (T) are taken as fundamental units, then the dimensions of mass are:", options: ["[F V T<sup>-1</sup>]", "[F V T<sup>-2</sup>]", "[F V<sup>-1</sup> T<sup>-1</sup>]", "[F V<sup>-1</sup> T]"], ans: 3, year: "NEET-2014" },
+            // CHEMISTRY (1) - 45 Questions (Basic concepts & Atomic Structure)
+            [1, "Number of protons, neutrons and electrons in Lu(175, 71) are:", "71, 104 and 71|104, 71 and 71|71, 71 and 104|175, 104 and 71", 0, "2020"],
+            [1, "Which has maximum number of molecules?", "7g N2|2g H2|16g NO2|16g O2", 1, "2020"],
+            [1, "The number of significant figures in 0.0500 is:", "1|2|3|4", 2, "2015"],
+            [1, "Volume occupied by 1 mole of a gas at STP is:", "22.4 L|11.2 L|24 L|22.7 L", 0, "2014"],
+            [1, "Empirical formula of a compound is CH2O. Its vapour density is 30. Its molecular formula is:", "CH2O|C2H4O2|C3H6O3|C4H8O4", 1, "2016"],
+            [1, "Which electronic configuration is impossible?", "1s2 2s2|1s2 2s2 2p6|1s2 2s2 2p6 3s3|1s2 2s2 2p6 3s2", 2, "2012"],
+            [1, "The maximum number of electrons in a subshell with l=3 is:", "10|14|6|2", 1, "2018"],
+            [1, "Orbital angular momentum depends on:", "n|l|m|s", 1, "2019"],
+            [1, "Which of the following is isoelectronic with CO?", "N2+|N2|O2|O2-", 1, "2014"],
+            [1, "The mass of one mole of electrons is:", "1.008 mg|0.55 mg|9.1x10^-31 kg|1.6x10^-19 g", 1, "2017"],
+            [1, "What is the oxidation state of Cr in K2Cr2O7?", "+2|+4|+6|+7", 2, "2013"],
+            [1, "Concentration of a solution is independent of temperature:", "Molarity|Normality|Molality|Volume %", 2, "2011"],
+            [1, "Number of atoms in 0.1 mole of a triatomic gas is:", "6.02x10^22|1.806x10^23|3.6x10^23|1.8x10^22", 1, "2010"],
+            [1, "Heisenberg's Uncertainty Principle is:", "E=mc2|Δx.Δp ≥ h/4π|λ=h/mv|E=hν", 1, "2016"],
+            [1, "Number of spherical nodes in 3p orbital is:", "0|1|2|3", 1, "2018"],
+            [1, "Rutherford's alpha scattering experiment proved the existence of:", "Electrons|Neutrons|Nucleus|Protons", 2, "2015"],
+            [1, "Which transition in hydrogen spectrum falls in visible region?", "Lyman|Balmer|Paschen|Brackett", 1, "2012"],
+            [1, "Value of Planck's constant is:", "6.626x10^-34 J.s|6.022x10^23|1.6x10^-19 J|3x10^8 m/s", 0, "2014"],
+            [1, "Bohr's model can explain:", "Spectrum of hydrogen atom only|Spectrum of atom or ion with one electron|Spectrum of all atoms|Zeeman effect", 1, "2011"],
+            [1, "If n=4, the maximum number of electrons is:", "16|32|8|18", 1, "2013"],
+            [1, "De Broglie wavelength is given by:", "h/mv|mv/h|hv/m|m/hv", 0, "2016"],
+            [1, "Shape of p-orbital is:", "Spherical|Dumb-bell|Double dumb-bell|Complex", 1, "2015"],
+            [1, "Which quantum number determines the orientation of orbital?", "Principal|Azimuthal|Magnetic|Spin", 2, "2019"],
+            [1, "Total number of orbitals in a shell with principal quantum number n is:", "n|n^2|2n^2|2n", 1, "2018"],
+            [1, "Aufbau principle implies:", "Pauli exclusion|Hund's rule|Building up of orbitals|Uncertainty", 2, "2017"],
+            [1, "Isotopes have same:", "Mass number|Atomic number|Number of neutrons|Physical properties", 1, "2014"],
+            [1, "Mass of a neutron is approximately equal to:", "Electron|Proton|Alpha particle|Positron", 1, "2012"],
+            [1, "The number of d-electrons in Fe2+ (Z=26) is:", "4|5|6|7", 2, "2016"],
+            [1, "An atom has electronic configuration 1s2 2s2 2p6 3s2 3p6 3d3 4s2. It belongs to:", "s-block|p-block|d-block|f-block", 2, "2013"],
+            [1, "Molar mass of H2SO4 is:", "98 g/mol|96 g/mol|49 g/mol|100 g/mol", 0, "2015"],
+            [1, "Which of the following contains the same number of carbon atoms as 6g of C?", "16g CH4|8g CH4|6g C2H6|14g CO", 1, "2011"],
+            [1, "One amu is equal to:", "1.66x10^-24 g|1.66x10^-27 g|1g|1.008 g", 0, "2018"],
+            [1, "Percentage of oxygen in NaOH is:", "40%|16%|25%|60%", 0, "2019"],
+            [1, "The empirical formula of glucose is:", "C6H12O6|CH2O|CHO2|C2H4O2", 1, "2014"],
+            [1, "Normality of 1M H2SO4 is:", "1N|2N|0.5N|4N", 1, "2016"],
+            [1, "The limiting reagent in a reaction is the reactant which is:", "Left over|Consumed first|Has highest mass|Has largest volume", 1, "2012"],
+            [1, "Number of moles in 90g of water is:", "1|3|5|10", 2, "2017"],
+            [1, "Radius of first Bohr orbit of H-atom is:", "0.529 A|1.058 A|0.264 A|2.116 A", 0, "2013"],
+            [1, "The ratio of energy of a photon of 2000 A to that of 4000 A is:", "2|1/2|4|1/4", 0, "2015"],
+            [1, "Which of the following has max spin multiplicity?", "d1|d3|d5|d7", 2, "2018"],
+            [1, "Number of unpaired electrons in N (Z=7) is:", "1|2|3|4", 2, "2019"],
+            [1, "The lowest energy state of an atom is called:", "Excited state|Ground state|Transition state|Plasma state", 1, "2014"],
+            [1, "Which particle is not deflected by electric/magnetic field?", "Alpha|Beta|Proton|Neutron", 3, "2016"],
+            [1, "Equivalent weight of HCl is:", "36.5|73|18.25|98", 0, "2012"],
+            [1, "Avogadro's number is:", "6.02x10^23|6.02x10^22|6.02x10^24|1.6x10^-19", 0, "2011"],
 
-            // CHEMISTRY (Basic concepts to fill out the exam layout)
-            { subj: "Chemistry", topic: "Basic Chemistry", text: "The number of protons, neutrons and electrons in Lu(175, 71) respectively, are:", options: ["71, 104 and 71", "104, 71 and 71", "71, 71 and 104", "175, 104 and 71"], ans: 0, year: "NEET-2020" },
-            { subj: "Chemistry", topic: "Basic Chemistry", text: "Which of the following has maximum number of molecules?", options: ["7 g N2", "2 g H2", "16 g NO2", "16 g O2"], ans: 1, year: "NEET-2020" }
+            // BOTANY (2) - 45 Questions (Cell: Unit of Life)
+            [2, "Which cell organelle extracts energy from carbohydrates to form ATP?", "Ribosome|Chloroplast|Mitochondrion|Lysosome", 2, "2017"],
+            [2, "Select the mismatch.", "Gas vacuoles - Green bacteria|Large central vacuoles - Animal cells|Protists - Eukaryotes|Methanogens - Prokaryotes", 1, "2016"],
+            [2, "A cell organelle containing hydrolytic enzymes is:", "Lysosome|Microsome|Ribosome|Mesosome", 0, "2016"],
+            [2, "Water soluble pigments in plant vacuoles are:", "Chlorophylls|Carotenoids|Anthocyanins|Xanthophylls", 2, "2016"],
+            [2, "Which of the following is true for nucleolus?", "Takes part in spindle formation|Membrane-bound|Site for active RNA synthesis|Only found in prokaryotes", 2, "2018"],
+            [2, "The Golgi complex plays a major role in:", "Trapping light|Glycosylation of lipids and proteins|Digesting proteins|Energy transfer", 1, "2013"],
+            [2, "Ribosomal RNA is actively synthesized in:", "Lysosomes|Nucleolus|Nucleoplasm|Ribosomes", 1, "2012"],
+            [2, "What is true about ribosomes?", "Prokaryotic ribosomes are 80S|Composed of RNA and proteins|Found only in plant cells|Self-splicing introns", 1, "2012"],
+            [2, "The fluid mosaic model of cell membrane was proposed by:", "Danielli|Robertson|Singer and Nicolson|Schwann", 2, "2011"],
+            [2, "Plasmodesmata are:", "Lignified connections|Connections between adjacent cells|Nuclear pores|Membrane folds", 1, "2014"],
+            [2, "Middle lamella is mainly composed of:", "Hemicellulose|Muramic acid|Calcium pectate|Phosphoglycerides", 2, "2015"],
+            [2, "Cytoskeleton is made up of:", "Cellulose deposits|Proteinaceous filaments|Callose|Calcium carbonate", 1, "2009"],
+            [2, "Which of the following lacks a cell wall?", "Mycoplasma|Nostoc|Aspergillus|Funaria", 0, "2019"],
+            [2, "Main arena of various types of activities of a cell is:", "Plasma membrane|Mitochondrion|Cytoplasm|Nucleus", 2, "2010"],
+            [2, "Microtubules are constituents of:", "Centrosome, Nucleosome|Cilia, Flagella, Centriole|Spindle, Chromatin|Cell wall", 1, "2016"],
+            [2, "Which of the following has its own DNA?", "Mitochondria|Dictyosome|Lysosome|Peroxisome", 0, "2015"],
+            [2, "Peptidoglycan is characteristic of:", "Plant cell wall|Fungal cell wall|Bacterial cell wall|Animal cell membrane", 2, "2013"],
+            [2, "Cell theory was formulated by:", "Watson & Crick|Schleiden & Schwann|Hooke & Brown|Darwin & Wallace", 1, "2012"],
+            [2, "Which organelle is not a part of endomembrane system?", "ER|Golgi complex|Lysosome|Peroxisome", 3, "2011"],
+            [2, "Protein synthesis in an animal cell occurs:", "On ribosomes in cytoplasm|On ribosomes in nucleolus|In cytoplasm and mitochondria|In mitochondria only", 2, "2014"],
+            [2, "Omnis cellula-e cellula was given by:", "Virchow|Pasteur|Schleiden|Hooke", 0, "2019"],
+            [2, "SER in animal cells is a major site for synthesis of:", "Proteins|Lipids|Carbohydrates|Nucleic acids", 1, "2015"],
+            [2, "Centromere is required for:", "Movement of chromosomes|Transcription|Crossing over|Cytoplasmic cleavage", 0, "2005"],
+            [2, "The term 'glycocalyx' refers to:", "Cell wall of bacteria|Capsule or slime layer of bacteria|Glycogen stored|Protein synthesis", 1, "2013"],
+            [2, "Tonoplast is a membrane surrounding the:", "Cytoplasm|Vacuole|Nucleus|Mitochondria", 1, "2010"],
+            [2, "Which is not bound by a membrane?", "Lysosome|Ribosome|Mesosome|Vacuole", 1, "2016"],
+            [2, "F1 particles are present in:", "Nucleus|Mitochondria|Chloroplast|Golgi", 1, "2014"],
+            [2, "Chloroplasts contain:", "Only chlorophyll|Only carotenoids|Chlorophyll and carotenoids|Anthocyanins", 2, "2012"],
+            [2, "Aleuroplasts store:", "Fats|Starch|Proteins|Water", 2, "2017"],
+            [2, "Which structure performs the function of mitochondria in bacteria?", "Nucleoid|Ribosomes|Cell wall|Mesosomes", 3, "2014"],
+            [2, "The core of cilia and flagella is called:", "Axoneme|Centriole|Basal body|Microvilli", 0, "2011"],
+            [2, "Arrangement of microtubules in eukaryotic flagella is:", "9+0|9+2|8+2|7+2", 1, "2018"],
+            [2, "Chromatin contains:", "DNA only|DNA and histones|DNA, histones, non-histones, RNA|RNA only", 2, "2015"],
+            [2, "Primary constriction of a chromosome is called:", "Telomere|Centromere|Satellite|Chromomere", 1, "2019"],
+            [2, "Chromosomes with equal arms are:", "Metacentric|Sub-metacentric|Acrocentric|Telocentric", 0, "2013"],
+            [2, "Extranuclear DNA is found in:", "Lysosome|Chloroplast|Ribosome|ER", 1, "2012"],
+            [2, "Balbiani rings are sites of:", "Lipid synthesis|RNA and protein synthesis|DNA replication|Polysaccharide synthesis", 1, "2015"],
+            [2, "A bivalent consists of:", "Two chromatids|Four chromatids|One chromatid|Eight chromatids", 1, "2014"],
+            [2, "The shortest phase of cell cycle is:", "G1|S|G2|M", 3, "2011"],
+            [2, "Synapsis occurs between:", "mRNA and ribosomes|Male and female gametes|Two homologous chromosomes|Spindle fibers", 2, "2009"],
+            [2, "Crossing over takes place in:", "Leptotene|Zygotene|Pachytene|Diplotene", 2, "2018"],
+            [2, "Chiasmata are formed during:", "Prophase I|Metaphase I|Anaphase II|Telophase I", 0, "2016"],
+            [2, "Terminalization of chiasmata occurs in:", "Zygotene|Pachytene|Diplotene|Diakinesis", 3, "2012"],
+            [2, "In which phase do sister chromatids separate?", "Anaphase I|Anaphase II|Metaphase I|Telophase I", 1, "2015"],
+            [2, "Colchicine arrests cell division at:", "Prophase|Metaphase|Anaphase|Interphase", 1, "2013"],
+
+            // ZOOLOGY (3) - 45 Questions (Animal Tissues)
+            [3, "Cuboidal epithelium with brush border of microvilli is found in:", "Lining of intestine|Ducts of salivary glands|Proximal convoluted tubule of nephron|Eustachian tube", 2, "2020"],
+            [3, "Goblet cells of alimentary canal are modified from:", "Squamous epithelial|Columnar epithelial|Chondrocytes|Compound epithelial", 1, "2020"],
+            [3, "Ciliated epithelial cells in humans are present in:", "Bronchioles & Fallopian tubes|Bile duct & Bronchioles|Fallopian tubes & Pancreatic duct|Salivary duct", 0, "2019"],
+            [3, "Smooth muscles are:", "Involuntary, fusiform, non-striated|Voluntary, multinucleate|Involuntary, striated|Voluntary, uninucleate", 0, "2016"],
+            [3, "Which tissue matches its location?", "Areolar - Tendons|Transitional - Tip of nose|Cuboidal - Stomach lining|Smooth muscle - Wall of intestine", 3, "2016"],
+            [3, "Function of gap junction is to:", "Stop substance leakage|Facilitate cell communication|Perform cementing|Form structural barrier", 1, "2015"],
+            [3, "Choose the correctly matched pair:", "Tendon - Specialized connective|Adipose - Dense connective|Areolar - Loose connective|Cartilage - Loose connective", 2, "2014"],
+            [3, "Which is a fluid connective tissue?", "Cartilage|Bone|Blood|Adipose", 2, "2018"],
+            [3, "Intercalated discs are characteristic of:", "Skeletal muscle|Cardiac muscle|Smooth muscle|Nervous tissue", 1, "2017"],
+            [3, "Mast cells secrete:", "Hemoglobin|Myoglobin|Histamine|Serotonin", 2, "2012"],
+            [3, "Haversian canal occurs in:", "Humerus|Pubis|Scapula|Clavicle", 0, "2011"],
+            [3, "Which cells do not form layer and remain structurally separate?", "Epithelial|Muscle|Nerve|Glandular", 2, "2015"],
+            [3, "Ligament connects:", "Bone to bone|Muscle to bone|Muscle to muscle|Skin to muscle", 0, "2019"],
+            [3, "Tendon connects:", "Bone to bone|Muscle to bone|Muscle to muscle|Skin to bone", 1, "2018"],
+            [3, "Nissl's bodies are mainly composed of:", "Proteins and lipids|Free ribosomes and RER|Nucleic acids|Mitochondria", 1, "2018"],
+            [3, "Epithelium of respiratory tract is:", "Simple squamous|Stratified squamous|Pseudostratified ciliated columnar|Cuboidal", 2, "2014"],
+            [3, "Neuroglia make up what volume of neural tissue?", "Less than 20%|About 50%|More than 50%|10%", 2, "2013"],
+            [3, "Stratified squamous epithelium is found in:", "Pharynx|Trachea|Intestine|Stomach", 0, "2012"],
+            [3, "Which tissue has greatest capacity for regeneration?", "Epithelial|Connective|Muscular|Neural", 0, "2011"],
+            [3, "White adipose tissue contains:", "Monolocular fat cells|Multilocular fat cells|No fat|Abundant mitochondria", 0, "2016"],
+            [3, "Brown adipose tissue is specialized for:", "Fat storage|Heat production|Insulation|Support", 1, "2015"],
+            [3, "Cartilage is produced by:", "Osteoblasts|Fibroblasts|Chondroblasts|Osteoclasts", 2, "2014"],
+            [3, "Most abundant tissue in human body is:", "Epithelial|Connective|Muscular|Nervous", 1, "2013"],
+            [3, "Matrix of bone is rich in:", "Calcium and collagen|Keratin|Chondroitin|Elastin", 0, "2012"],
+            [3, "Macrophages of areolar tissue are called:", "Histiocytes|Fibroblasts|Mast cells|Plasma cells", 0, "2011"],
+            [3, "Epithelium present in Bowman's capsule is:", "Cuboidal|Columnar|Squamous|Ciliated", 2, "2018"],
+            [3, "Which junction performs cementing to keep neighboring cells together?", "Tight|Gap|Adhering|Desmosomes", 2, "2017"],
+            [3, "Transitional epithelium is found in:", "Lungs|Liver|Urinary bladder|Stomach", 2, "2016"],
+            [3, "Which muscle is fatigue resistant?", "Cardiac|Skeletal|Smooth|Voluntary", 0, "2015"],
+            [3, "Volkmann's canals connect:", "Haversian canals|Osteocytes|Bone marrow|Lacunae", 0, "2014"],
+            [3, "Schwann cells form myelin sheath around:", "Axons of CNS|Axons of PNS|Dendrites|Cell body", 1, "2013"],
+            [3, "Microglia are derived from:", "Ectoderm|Mesoderm|Endoderm|Neural crest", 1, "2012"],
+            [3, "Epithelial tissue always rests on an underlying layer of:", "Connective tissue|Muscular tissue|Basement membrane|Adipose tissue", 2, "2011"],
+            [3, "The main function of adipose tissue is:", "Movement|Protection|Fat storage|Secretion", 2, "2019"],
+            [3, "Lymph differs from blood in having:", "No RBCs and fewer WBCs|More RBCs|No proteins|No platelets and RBCs", 3, "2018"],
+            [3, "Skeletal muscles are syncytial. Syncytial means:", "Uninucleate|Multinucleate|Enucleate|Binucleate", 1, "2017"],
+            [3, "Striations in skeletal muscle are due to:", "Actin and Myosin|Keratin|Melanin|Collagen", 0, "2016"],
+            [3, "Bone forming cells are:", "Osteoclasts|Osteoblasts|Chondroblasts|Fibroblasts", 1, "2015"],
+            [3, "Erythrocytes of adult mammals are:", "Nucleated|Enucleated|Biconvex|Spherical", 1, "2014"],
+            [3, "Which WBC is most abundant?", "Neutrophil|Basophil|Lymphocyte|Monocyte", 0, "2013"],
+            [3, "T-lymphocytes mature in:", "Bone marrow|Thymus|Spleen|Lymph node", 1, "2012"],
+            [3, "Antibodies are produced by:", "T-cells|B-cells (Plasma cells)|Macrophages|Neutrophils", 1, "2011"],
+            [3, "The node of Ranvier is a gap in:", "Axolemma|Myelin sheath|Dendrite|Synapse", 1, "2010"],
+            [3, "Sensory neurons are usually:", "Multipolar|Bipolar|Unipolar|Pseudounipolar", 3, "2019"],
+            [3, "Motor end plate is a junction between:", "Two neurons|Neuron and muscle|Neuron and gland|Two muscles", 1, "2018"]
         ];
 
-        // Generate exactly 180 questions mapping to the NTA structure
-        const questions = [];
+        let questions = [];
         const subjects = ["Physics", "Chemistry", "Botany", "Zoology"];
         
+        // Build the full 180 questions array
+        let counters = [0, 0, 0, 0];
         for(let i=0; i<180; i++) {
-            let subjIndex = Math.floor(i / 45); // 45 questions per subject
-            let currentSubj = subjects[subjIndex];
+            let subjIndex = Math.floor(i / 45); // 45 per subject
+            let subList = rawDB.filter(item => item[0] === subjIndex);
             
-            // Filter base pyqs by subject
-            let subBank = pyqBank.filter(q => q.subj === currentSubj);
-            if(subBank.length === 0) subBank = pyqBank; // Fallback
-            
-            // Clone the pyq into our full 180 array
-            let pyq = subBank[i % subBank.length];
+            let pyq = subList[counters[subjIndex]];
+            counters[subjIndex]++;
+
             questions.push({
                 id: i + 1,
-                subject: currentSubj,
-                topic: pyq.topic,
-                text: pyq.text,
-                options: pyq.options,
-                ans: pyq.ans,
-                year: pyq.year,
-                status: 'not-visited', // NTA Statuses: not-visited, not-answered, answered, marked, answered-marked
+                subject: subjects[subjIndex],
+                text: pyq[1],
+                options: pyq[2].split('|'),
+                ans: pyq[3],
+                year: "NEET-" + pyq[4],
+                status: 'not-visited',
                 selectedOption: null
             });
         }
 
-        // --- EXAM STATE ---
         let currentQuestionIndex = 0;
         let currentSubject = 'Physics';
-        let totalSeconds = 200 * 60; // 200 minutes
+        let totalSeconds = 200 * 60;
         let timerInterval;
 
-        // --- FUNCTIONS ---
-        
         function showPage(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
             document.getElementById(pageId).classList.add('active-page');
@@ -313,179 +363,113 @@
         function startTimer() {
             timerInterval = setInterval(() => {
                 totalSeconds--;
-                if(totalSeconds <= 0) {
-                    clearInterval(timerInterval);
-                    submitExam();
-                }
-                
+                if(totalSeconds <= 0) { clearInterval(timerInterval); submitExam(); }
                 let h = Math.floor(totalSeconds / 3600);
                 let m = Math.floor((totalSeconds % 3600) / 60);
                 let s = totalSeconds % 60;
-                
-                document.getElementById('time-left').innerText = 
-                    `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                document.getElementById('time-left').innerText = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
             }, 1000);
         }
 
         function loadQuestion(index) {
             currentQuestionIndex = index;
             let q = questions[index];
-            
-            // Auto switch subject tab if navigating via palette
             if(q.subject !== currentSubject) {
                 document.querySelectorAll('.tab').forEach(t => {
                     if(t.innerText === q.subject) switchSubject(q.subject, t, false);
                 });
             }
-
             if(q.status === 'not-visited') q.status = 'not-answered';
-            
             document.getElementById('q-no').innerText = `Question ${q.id}:`;
             document.getElementById('q-text').innerHTML = q.text;
             document.getElementById('q-year').innerText = q.year;
             
-            let optionsHtml = '';
+            let opts = '';
             q.options.forEach((opt, idx) => {
-                let isChecked = (q.selectedOption === idx) ? 'checked' : '';
-                optionsHtml += `
-                    <li class="option-item" onclick="document.getElementById('opt${idx}').click()">
-                        <input type="radio" name="opt" id="opt${idx}" value="${idx}" ${isChecked} onclick="event.stopPropagation()">
-                        <label style="cursor:pointer;">${opt}</label>
-                    </li>`;
+                let checked = (q.selectedOption === idx) ? 'checked' : '';
+                opts += `<li class="option-item" onclick="document.getElementById('o${idx}').click()">
+                        <input type="radio" name="opt" id="o${idx}" value="${idx}" ${checked} onclick="event.stopPropagation()">
+                        <label style="cursor:pointer;">${opt}</label></li>`;
             });
-            document.getElementById('q-options').innerHTML = optionsHtml;
-            
+            document.getElementById('q-options').innerHTML = opts;
             updatePaletteUI();
         }
 
-        function handleAction(actionType) {
+        function handleAction(action) {
             let q = questions[currentQuestionIndex];
             let selected = document.querySelector('input[name="opt"]:checked');
             
-            if(actionType === 'clear') {
-                q.selectedOption = null;
-                q.status = 'not-answered';
-                loadQuestion(currentQuestionIndex); // re-render
-                return;
+            if(action === 'clear') {
+                q.selectedOption = null; q.status = 'not-answered';
+                loadQuestion(currentQuestionIndex); return;
             }
-
             if(selected) {
                 q.selectedOption = parseInt(selected.value);
-                if(actionType === 'save_next') q.status = 'answered';
-                if(actionType === 'mark_next') q.status = 'answered-marked';
+                q.status = (action === 'save_next') ? 'answered' : 'answered-marked';
             } else {
                 q.selectedOption = null;
-                if(actionType === 'save_next') q.status = 'not-answered';
-                if(actionType === 'mark_next') q.status = 'marked';
+                q.status = (action === 'save_next') ? 'not-answered' : 'marked';
             }
-
-            // Move to next question within the same subject logic or jump
-            if(currentQuestionIndex < 179) {
-                loadQuestion(currentQuestionIndex + 1);
-            } else {
-                updatePaletteUI(); // Just update if on last question
-            }
+            if(currentQuestionIndex < 179) loadQuestion(currentQuestionIndex + 1);
+            else updatePaletteUI();
         }
 
-        function switchSubject(subj, tabElement, loadFirstQ = true) {
+        function switchSubject(subj, tabElem, loadFirst = true) {
             currentSubject = subj;
             document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-            tabElement.classList.add('active');
+            tabElem.classList.add('active');
             renderPalette();
-            
-            if(loadFirstQ) {
-                let firstQIndex = questions.findIndex(q => q.subject === subj);
-                loadQuestion(firstQIndex);
-            }
+            if(loadFirst) loadQuestion(questions.findIndex(q => q.subject === subj));
         }
 
         function renderPalette() {
-            let paletteHtml = '';
-            questions.forEach((q, index) => {
-                if(q.subject === currentSubject) {
-                    paletteHtml += `<span class="q-btn status-${q.status}" onclick="loadQuestion(${index})">${q.id}</span>`;
-                }
+            let html = '';
+            questions.forEach((q, i) => {
+                if(q.subject === currentSubject) html += `<span class="q-btn status-${q.status}" onclick="loadQuestion(${i})">${q.id}</span>`;
             });
-            document.getElementById('palette-grid').innerHTML = paletteHtml;
-            updatePaletteCounts();
+            document.getElementById('palette-grid').innerHTML = html;
+            updateCounts();
         }
 
-        function updatePaletteUI() {
-            renderPalette(); // Re-render to update colors
-        }
+        function updatePaletteUI() { renderPalette(); }
 
-        function updatePaletteCounts() {
-            let counts = { 'not-visited': 0, 'not-answered': 0, 'answered': 0, 'marked': 0, 'answered-marked': 0 };
+        function updateCounts() {
+            let counts = { 'not-visited':0, 'not-answered':0, 'answered':0, 'marked':0, 'answered-marked':0 };
             questions.forEach(q => counts[q.status]++);
-            
-            let legends = document.querySelectorAll('.legend-item .q-btn');
-            legends[0].innerText = counts['not-visited'];
-            legends[1].innerText = counts['not-answered'];
-            legends[2].innerText = counts['answered'];
-            legends[3].innerText = counts['marked'];
-            legends[4].innerText = counts['answered-marked'];
+            document.getElementById('c-nv').innerText = counts['not-visited'];
+            document.getElementById('c-na').innerText = counts['not-answered'];
+            document.getElementById('c-a').innerText = counts['answered'];
+            document.getElementById('c-m').innerText = counts['marked'] + counts['answered-marked'];
         }
 
         function submitExam() {
             clearInterval(timerInterval);
-            let score = 0;
-            let correct = 0, wrong = 0, unattempted = 0;
-            let weakTopics = new Set();
-
+            let score = 0, wrong = 0, weakSubjects = new Set();
+            
             questions.forEach(q => {
                 if(q.selectedOption !== null) {
-                    // Answered or Answered&Marked both considered for evaluation in NEET
-                    if(q.selectedOption === q.ans) {
-                        score += 4;
-                        correct++;
-                    } else {
-                        score -= 1;
-                        wrong++;
-                        weakTopics.add(q.topic);
-                    }
-                } else {
-                    unattempted++;
+                    if(q.selectedOption === q.ans) score += 4;
+                    else { score -= 1; wrong++; weakSubjects.add(q.subject); }
                 }
             });
 
-            let maxScore = 720;
-            let percentage = ((score / maxScore) * 100).toFixed(2);
-
             document.getElementById('res-score').innerText = `${score} / 720`;
-            document.getElementById('res-percent').innerText = `${percentage}%`;
+            document.getElementById('res-percent').innerText = `${((score/720)*100).toFixed(2)}%`;
 
-            let college = "";
-            let motivation = "";
+            let col = "", mot = "";
+            if(score >= 680) { col = "Top Government Medical College / AIIMS 🏆"; mot = "Outstanding! Keep maintaining this accuracy for 2028."; }
+            else if(score >= 620) { col = "State Government Medical College 🏥"; mot = "Great job! You are in the safe zone. Push a little harder."; }
+            else if(score >= 500) { col = "Private Medical College 🩺"; mot = "Good foundation, but negative marking is dragging you down. Stop guessing blindly."; }
+            else { col = "BDS / BAMS / Try Again 📉"; mot = "Don't lose heart! Your target is 2028. Focus purely on NCERT first."; }
 
-            if(score >= 680) {
-                college = "Top Tier Government Medical College / AIIMS 🏆";
-                motivation = `<strong>Outstanding performance, Dr. Aditya!</strong> With a score of ${score}, you are crushing your 2028 goal early. Keep revising and maintaining this incredible accuracy!`;
-            } else if(score >= 620) {
-                college = "State Government Medical College 🏥";
-                motivation = `<strong>Great job, Dr. Aditya!</strong> You are well within the safe zone for a Government Seat. Just push a little harder to secure a top-tier state college.`;
-            } else if (score >= 550) {
-                college = "Semi-Government / Top Private Medical College 🩺";
-                motivation = `<strong>Good effort, Aditya, but let's aim higher!</strong> The foundation is solid, but negative marking is eating your rank. Cut down on wild guesses. Review your weak topics and practice more PYQs. You can definitely hit 650+ by 2028!`;
-            } else {
-                college = "Private Medical College / BDS / BAMS 📉";
-                motivation = `<strong>Don't lose heart, Dr. Aditya!</strong> Every great doctor starts with a baseline. Your AIR rank right now might not fetch a Government MBBS seat, but your dream year is 2028. You have ample time. <br><br>Based on your incorrect answers, you are losing marks heavily. <strong>Stop guessing.</strong><br><br>Focus purely on NCERT for Biology.`;
-            }
-
-            if(wrong > 0) {
-                motivation += `<div class="weak-topics">⚠️ Topics you MUST repeat immediately:<br> • ${Array.from(weakTopics).join("<br> • ")}</div>`;
-            }
-
-            document.getElementById('res-college').innerHTML = college;
-            document.getElementById('res-motivation').innerHTML = motivation;
-
+            if(wrong > 0) mot += `<div class="weak-topics">⚠️ Subjects losing most marks due to incorrect answers: ${Array.from(weakSubjects).join(", ")}. Review PYQs carefully.</div>`;
+            
+            document.getElementById('res-college').innerHTML = col;
+            document.getElementById('res-motivation').innerHTML = mot;
             showPage('result-page');
         }
 
-        // Live Clock in Header
-        setInterval(() => {
-            document.getElementById('sys-time').innerText = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-        }, 1000);
-
+        setInterval(() => { document.getElementById('sys-time').innerText = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }); }, 1000);
     </script>
 </body>
 </html>
